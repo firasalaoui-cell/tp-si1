@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Passer une commande</title>
+</head>
+<body>
+    <h4>Formulaire pour passer des commandes :</h4>
+
+    <form method="POST">
+        {% csrf_token %} 
+        {{ form.as_p }}
+        <input type="submit" value="Valider">
+    </form>
+
+    <p>{{ message }}</p>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Recherche de produit</title>
+</head>
+<body>
+
+    <!-- Le formulaire de recherche -->
+    <form action="" method="GET">
+        <label for="">Entrez le nom du produit</label>
+        <input type="text" name="search" id="">
+        <button type="submit">démarrer la recherche</button>
+    </form>
+
+    <hr>
+
+    
+    {% if message %}
+        <p style="color: red; ">{{ message }}</p>
+    {% endif %}
+
+   
+    {% if niveau %}
+        <h4>{{ niveau }}</h4>
+    {% else %}
+        <h4>Résultat de recherche :</h4>
+    {% endif %}
+
+    <!-- Liste des produits trouvés -->
+    <ul>
+    {% for product in products %}
+        <li>Nom du produit : {{ product.prd_name }}, son prix : {{ product.price }} Da.</li>
+    {% empty %}
+        {% if request.GET.search %}
+            <li>Aucun résultat trouvé pour les ingrédients non plus.</li>
+        {% endif %}
+    {% endfor %}
+    </ul>
+
+</body>
+</html>

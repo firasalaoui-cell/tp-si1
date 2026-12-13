@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Liste des Produits</title>
+</head>
+<body>
+    <h1>La liste des produits disponibles :</h1>
+    <ul>
+    {% for product in products %}
+        <li>{{ product.prd_name }} a {{ product.price }} DA</li>
+    {% endfor %}
+    </ul>
+</body>
+</html>
